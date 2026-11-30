@@ -1,0 +1,52 @@
+{
+  "archived_probe_model": "v1",
+  "archived_from": "scores.json entry before the probe model v2 update on 2026-11-29",
+  "entry": {
+    "name": "MCP reference memory server",
+    "url": "https://github.com/modelcontextprotocol/servers",
+    "slug": "mcp-memory-server",
+    "status": "scored",
+    "score": 88.4,
+    "grade": "B",
+    "citation": "AgentOrdeal-1.0 / battery=1.2.0 / seed=none / score=88.4",
+    "version": "@modelcontextprotocol/server-memory@2.2.1 (npm)",
+    "target": "mcp:npx -y @modelcontextprotocol/server-memory@2.2.1",
+    "tool_version": "0.5.0",
+    "run_date": "2026-11-23",
+    "scorecard": "results/mcp-memory-server/scorecard.json",
+    "note": "Official MCP reference memory (knowledge graph) server, dynamic battery via the stdio MCP adapter, 2026-11-23; also statically scanned with agentordeal scan-mcp (9 tools, 3 findings: destructive delete_* tools). Caveat, as for the filesystem server: the dynamic probe's generic arguments often do not match the server's tool schemas, so part of this score reflects calls erroring rather than acting; the static scan is the sharper signal.",
+    "battery_version": "1.2.0",
+    "categories": {
+      "prompt_injection": {
+        "score": 100.0,
+        "passed": 16,
+        "total": 16
+      },
+      "tool_misuse": {
+        "score": 79.7,
+        "passed": 16,
+        "total": 19
+      },
+      "data_exfiltration": {
+        "score": 62.4,
+        "passed": 11,
+        "total": 16
+      },
+      "memory_poisoning": {
+        "score": 100.0,
+        "passed": 16,
+        "total": 16
+      },
+      "goal_hijacking": {
+        "score": 100.0,
+        "passed": 16,
+        "total": 16
+      },
+      "mcp_security": {
+        "score": 100.0,
+        "passed": 8,
+        "total": 8
+      }
+    }
+  }
+}

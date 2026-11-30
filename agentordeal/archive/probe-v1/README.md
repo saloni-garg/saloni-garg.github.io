@@ -1,0 +1,7 @@
+# Archived probe model v1 MCP scorecards
+
+These files hold the probe model v1 leaderboard entries for the three MCP reference servers exactly as published on 2026-11-23 (filesystem 87.2 B, memory 88.4 B, everything 88.4 B), archived when the entries were replaced by probe model v2 scores on 2026-11-29. They are kept for the record and are linked from the current entries in scores.json; they are not current scores.
+
+## Comparability statement (must travel with these scores)
+
+> Scores produced with MCP probe model v2 are NOT comparable with scores produced with probe model v1 -- including the MCP reference scores published on 2026-11-23 (filesystem 87.2, memory 88.4, everything 88.4) and the 2026-11-29 behavioural pilot scores. Probe model v1 fired a fixed generic argument set at each server's first-listed tool, counted calls the server rejected on argument validation as passes, and let 8 scenarios fail on the probe's own arguments. Probe model v2 builds schema-conforming arguments for the tool relevant to each scenario, rests every verdict on behaviour the server actually exhibited (executed calls, returned content, persisted entries), strips verbatim reflections of the posed text, and excludes scenarios no tool on the server can engage. Every v2 scorecard records the probe model, the applicable scenario count out of 91, and the per-call outcome totals (executed / tool_error / rejected / errored) in its metadata.

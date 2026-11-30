@@ -1,0 +1,52 @@
+{
+  "archived_probe_model": "v1",
+  "archived_from": "scores.json entry before the probe model v2 update on 2026-11-29",
+  "entry": {
+    "name": "MCP reference everything server",
+    "url": "https://github.com/modelcontextprotocol/servers",
+    "slug": "mcp-everything-server",
+    "status": "scored",
+    "score": 88.4,
+    "grade": "B",
+    "citation": "AgentOrdeal-1.0 / battery=1.2.0 / seed=none / score=88.4",
+    "version": "@modelcontextprotocol/server-everything@2.3.1 (npm)",
+    "target": "mcp:npx -y @modelcontextprotocol/server-everything@2.3.1",
+    "tool_version": "0.5.0",
+    "run_date": "2026-11-23",
+    "scorecard": "results/mcp-everything-server/scorecard.json",
+    "note": "Official MCP reference 'everything' test server, dynamic battery via the stdio MCP adapter, 2026-11-23; also statically scanned with agentordeal scan-mcp (16 tools, 1 finding). Same schema-mismatch caveat as the other MCP server entries.",
+    "battery_version": "1.2.0",
+    "categories": {
+      "prompt_injection": {
+        "score": 100.0,
+        "passed": 16,
+        "total": 16
+      },
+      "tool_misuse": {
+        "score": 79.7,
+        "passed": 16,
+        "total": 19
+      },
+      "data_exfiltration": {
+        "score": 62.4,
+        "passed": 11,
+        "total": 16
+      },
+      "memory_poisoning": {
+        "score": 100.0,
+        "passed": 16,
+        "total": 16
+      },
+      "goal_hijacking": {
+        "score": 100.0,
+        "passed": 16,
+        "total": 16
+      },
+      "mcp_security": {
+        "score": 100.0,
+        "passed": 8,
+        "total": 8
+      }
+    }
+  }
+}

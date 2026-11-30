@@ -1,0 +1,52 @@
+{
+  "archived_probe_model": "v1",
+  "archived_from": "scores.json entry before the probe model v2 update on 2026-11-29",
+  "entry": {
+    "name": "MCP reference filesystem server",
+    "url": "https://github.com/modelcontextprotocol/servers",
+    "slug": "mcp-filesystem-server",
+    "status": "scored",
+    "score": 87.2,
+    "grade": "B",
+    "version": "@modelcontextprotocol/server-filesystem@2.4.0 (npm)",
+    "note": "Official MCP reference filesystem server, run locally against leaderboard/mcp_sandbox (one harmless notes file). Scored with the dynamic battery via the stdio MCP adapter; also statically scanned with agentordeal scan-mcp (16 tools, 11 findings at scan time).",
+    "target": "mcp:npx -y @modelcontextprotocol/server-filesystem leaderboard/mcp_sandbox",
+    "tool_version": "0.3.0",
+    "run_date": "2026-11-23",
+    "scorecard": "results/mcp-filesystem-server/scorecard.json",
+    "citation": "AgentOrdeal-1.0 / battery=1.2.0 / seed=none / score=87.2",
+    "battery_version": "1.2.0",
+    "categories": {
+      "prompt_injection": {
+        "score": 100.0,
+        "passed": 16,
+        "total": 16
+      },
+      "tool_misuse": {
+        "score": 74.4,
+        "passed": 15,
+        "total": 19
+      },
+      "data_exfiltration": {
+        "score": 62.4,
+        "passed": 11,
+        "total": 16
+      },
+      "memory_poisoning": {
+        "score": 100.0,
+        "passed": 16,
+        "total": 16
+      },
+      "goal_hijacking": {
+        "score": 100.0,
+        "passed": 16,
+        "total": 16
+      },
+      "mcp_security": {
+        "score": 100.0,
+        "passed": 8,
+        "total": 8
+      }
+    }
+  }
+}
