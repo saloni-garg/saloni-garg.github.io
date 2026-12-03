@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Research | Saloni Garg</title>
+<meta name="description" content="Research by Saloni Garg: RL training correctness, verifier-based RL, evaluation methodology, and safety benchmarks for agentic workflows. Papers, working papers, benchmarks, and code.">
+<link rel="icon" href="https://github.com/saloni-garg.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{
+  --desk:#221910;
+  --paper:#f4ead1; --ink:#2e2313; --soft:#5d4b30; --faint:#97835e;
+  --accent:#a83c22; --link:#1e4d7a; --rule:#d9c9a1; --rule2:#b7a678;
+  --hand:"Patrick Hand",cursive;
+  --disp:"Patrick Hand",cursive;
+  --label:"Patrick Hand",cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background-color:#a87f52;
+  background-image:
+    url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter><rect width="260" height="260" filter="url(%23n)"/></svg>'),
+    repeating-linear-gradient(0deg, rgba(80,48,16,.18) 0 2px, transparent 2px 150px),
+    repeating-linear-gradient(90deg, rgba(255,232,190,.05) 0 4px, transparent 4px 11px),
+    radial-gradient(1200px 700px at 50% -10%, rgba(255,241,214,.5), transparent 60%),
+    linear-gradient(180deg,#bd9264,#a87f52 50%,#8f6a3e);
+  color:var(--ink);font-family:var(--hand);font-size:19px;line-height:1.6;padding:34px 16px 60px;
+}
+.page{
+  max-width:880px;margin:0 auto;position:relative;
+  padding:46px 52px 54px;
+  transform:rotate(-.18deg);
+  border-radius:255px 12px 225px 12px/12px 225px 12px 255px;
+  box-shadow:0 34px 60px rgba(59,36,8,.5),0 5px 16px rgba(59,36,8,.4),inset 0 0 60px rgba(146,110,52,.14);
+  background-color:var(--paper);
+  background-image:
+    url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.055"/></feComponentTransfer></filter><rect width="260" height="260" filter="url(%23n)"/></svg>'),
+    radial-gradient(420px 200px at 88% 6%,rgba(166,116,48,.13),transparent 70%),
+    radial-gradient(520px 300px at 4% 96%,rgba(166,116,48,.12),transparent 70%),
+    radial-gradient(200px 120px at 70% 88%,rgba(140,95,40,.08),transparent 70%),
+    linear-gradient(160deg,#f7efdb,#f1e4c6 55%,#f4ead1);
+}
+@media(max-width:640px){.page{padding:32px 24px 40px}}
+a{color:var(--link);text-decoration:underline;text-decoration-thickness:1.2px;text-underline-offset:3px}
+a:hover{background:rgba(246,203,92,.45);text-decoration:none}
+::selection{background:#f2cf7e}
+
+/* masthead */
+.masthead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:2px 0 10px;border-bottom:3px double var(--ink);flex-wrap:wrap;position:sticky;top:0;z-index:60;background:rgba(247,239,219,.95)}
+section[id]{scroll-margin-top:76px}
+.masthead .site{font-family:var(--label);font-size:14.5px;color:var(--faint)}
+.masthead a.site{text-decoration:none;cursor:pointer}
+.masthead a.site:hover{color:var(--accent);text-decoration:underline wavy 1px;text-underline-offset:4px}
+.masthead nav{font-family:var(--label);font-size:14.5px}
+.masthead nav a{color:var(--soft);text-decoration:none;margin-left:13px}
+.masthead nav a:hover{color:var(--accent);background:none;text-decoration:underline wavy 1px;text-underline-offset:4px}
+
+/* header block */
+.head{padding:30px 0 4px}
+.titlerow{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.titlebtns{display:flex;gap:10px;flex-wrap:wrap;padding-top:14px}
+.titlebtns .linkbtn{margin:0}
+.linkbtn.sm{font-size:18px;padding:0 16px 2px}
+h1{font-family:var(--disp);font-weight:400;font-size:56px;letter-spacing:.01em;line-height:1.02;color:var(--ink);margin-bottom:4px}
+@media(max-width:560px){h1{font-size:44px}}
+.title{font-family:var(--disp);font-size:26px;font-weight:400;color:var(--ink);max-width:640px}
+.summary{color:var(--soft);max-width:640px;margin:16px 0 4px;font-weight:400}
+.summary b{color:var(--ink)}
+
+/* hero figure */
+.hero{margin:26px 0 6px;background:#fffdf6;padding:14px 14px 10px;transform:rotate(.4deg);box-shadow:2px 4px 10px rgba(60,40,10,.28);border:2.2px solid var(--ink);border-radius:255px 14px 225px 14px/14px 225px 14px 255px}
+.hero img{width:100%;height:auto;display:block}
+.hero figcaption{font-family:var(--label);font-size:14.5px;color:var(--soft);text-align:center;margin-top:8px}
+
+/* sections */
+section{margin-top:40px}
+h2{font-family:var(--disp);font-size:31px;font-weight:400;color:var(--ink);display:flex;align-items:baseline;gap:11px;margin-bottom:8px}
+h2 .no{font-family:var(--disp);font-size:20px;font-weight:400;color:var(--accent)}
+h2:after{content:"";flex:1;border-top:2.2px solid var(--rule2);transform:translateY(-3px) rotate(-.25deg)}
+section p{color:var(--soft);font-weight:400}
+section p b{color:var(--ink)}
+.contrib{list-style:none}
+.contrib li{padding:10px 0;border-bottom:2px dotted var(--rule)}
+.contrib li:last-child{border-bottom:0}
+.contrib h3{font-family:var(--disp);font-size:23px;font-weight:400;color:var(--ink);line-height:1.15;margin-bottom:2px}
+.contrib p{font-size:18px}
+
+/* links */
+.linkbtn{display:inline-block;border:2.4px solid var(--ink);border-radius:255px 14px 225px 14px/14px 225px 14px 255px;padding:1px 22px 3px;color:var(--ink);text-decoration:none;font-family:var(--disp);font-size:21px;font-weight:400;background:rgba(255,253,246,.5);margin:6px 10px 6px 0}
+.linkbtn:hover{background:rgba(246,203,92,.5);color:var(--ink)}
+
+footer{margin-top:52px;border-top:3px double var(--ink);padding-top:14px;font-family:var(--label);font-size:15.5px;color:var(--soft);line-height:1.6}
+
+/* mobile refinements */
+@media(max-width:640px){
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{padding:20px 8px 44px;font-size:18px}
+  .masthead{flex-direction:column;align-items:flex-start;gap:2px}
+  .titlebtns{padding-top:2px}
+  .masthead nav a{margin:0 14px 0 0;padding:6px 0;display:inline-block}
+  h1{font-size:40px}
+  h2{font-size:27px}
+  .contrib h3{font-size:21px}
+  img{max-width:100%;height:auto}
+  .linkbtn{max-width:100%;overflow-wrap:anywhere}
+  .page{transform:none;margin-left:auto;margin-right:auto}
+  body{overflow-x:clip}
+}
+@media(max-width:400px){
+  h1{font-size:36px}
+  .page{padding:26px 18px 34px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="masthead">
+  <a class="site" href="https://saloni-garg.github.io/">saloni-garg.github.io</a>
+  <nav><a href="index.html">home</a><a href="https://scholar.google.com/citations?user=8U9bFPYAAAAJ&amp;hl=en">google scholar</a><a href="https://github.com/saloni-garg">github</a></nav>
+</div>
+
+<div class="head">
+  <h1>Research</h1>
+  <p class="title">Whether the signals models train on, and are judged by, can be trusted.</p>
+  <p class="summary">My research sits in one place: RL training correctness, verifier and reward integrity, and evaluation methodology. I run post-training at Adobe Firefly (SFT, DPO, reward-model training, a production RL loop) and do this work independently and in open source, where the fixes and the measurements are public.</p>
+</div>
+
+<section id="papers">
+  <h2><span class="no">01</span>Papers and working papers</h2>
+  <ul class="contrib">
+    <li>
+      <h3><a href="https://arxiv.org/abs/2611.07639">Measuring the Marginal Value of Verifier-Based RL Beyond Supervised Fine-Tuning</a></h3>
+      <p>With Amit Sagtani. arXiv:2611.07639. Accepted at the ICLR RL Workshop. Measures when verifier-based RL adds value beyond SFT and when it does not.</p>
+    </li>
+    <li>
+      <h3><a href="phantom-advantages.pdf">Phantom Advantages: Float32 Group Statistics Violate the GRPO Estimator Contract</a></h3>
+      <p>Working paper. Float32 group statistics give uniform-reward groups a nonzero GRPO advantage instead of exactly zero. Found across 20+ RL codebases; fixes with regression tests landed in five frameworks (see code below).</p>
+    </li>
+    <li>
+      <h3><a href="compression-tax.html">The Compression Tax</a></h3>
+      <p>With Amit Sagtani. An audit of how post-training quantization redistributes safety and fairness failures in open language models. <a href="compression-tax.pdf">Paper (PDF)</a>.</p>
+    </li>
+    <li>
+      <h3><a href="the-stack-is-part-of-the-benchmark.pdf">The Stack Is Part of the Benchmark</a></h3>
+      <p>Serving-induced evaluation instability in vision-language models: the serving configuration alone flips 127 of 4,250 evaluation verdicts, so a result depends on the stack it was measured on. Working paper (PDF).</p>
+    </li>
+    <li>
+      <h3><a href="world-model-triathlon.pdf">World Model Triathlon</a></h3>
+      <p>Executed-outcome evaluation of latent world models, and a preregistered negative result for LeWM on Push-T. Working paper (PDF).</p>
+    </li>
+    <li>
+      <h3><a href="claimwork.pdf">ClaimWork</a></h3>
+      <p>A reproducible evaluation platform for procedural AI systems, built on a frozen decision table. Status paper (PDF).</p>
+    </li>
+    <li>
+      <h3><a href="https://doi.org/10.1515/9783112226780">Retrieval-Augmented Generation (RAG) for Enhancing AI Applications</a></h3>
+      <p>Book, De Gruyter, co-authored.</p>
+    </li>
+  </ul>
+</section>
+
+<section id="benchmarks">
+  <h2><span class="no">02</span>Benchmarks and environments</h2>
+  <ul class="contrib">
+    <li>
+      <h3><a href="https://agentordeal.com/">AgentOrdeal</a></h3>
+      <p>Founder. The biggest safety benchmark for agentic workflows: a reproducible benchmark that runs a frozen, version-pinned attack battery against live MCP servers and runnable agents, with per-server denominators and a public conformance package.</p>
+    </li>
+    <li>
+      <h3>PatchOrdeal</h3>
+      <p>An RL environment and benchmark for defensive vulnerability remediation: 30 tasks across 18 CWE classes with a deterministic three-gate verifier (the visible exploit dies, functional tests stay green, a hidden variant exploit dies), frozen splits, and a hash-pinned manifest.</p>
+    </li>
+    <li>
+      <h3>Do Nothing, Get Rewarded</h3>
+      <p>A preregistered battery of degenerate policies (no-op, constant, and malformed outputs) run against public verifier implementations. OpenEnv agent-world-model verifiers passed 1,683 of 10,000 no-op tasks before the fix and 0 of 10,000 on recheck with the identical harness.</p>
+    </li>
+  </ul>
+</section>
+
+<section id="code">
+  <h2><span class="no">03</span>Code</h2>
+  <p>All of it is on <a href="https://github.com/saloni-garg">GitHub</a>. The GRPO estimator fix, merged with regression tests: <a href="https://github.com/verl-project/verl/pull/8349">verl #8349</a>, <a href="https://github.com/NovaSky-AI/SkyRL/pull/2531">SkyRL #2531</a>, <a href="https://github.com/OpenRLHF/OpenRLHF/pull/1383">OpenRLHF #1383</a>, <a href="https://github.com/THUDM/slime/pull/2494">slime #2494</a>, <a href="https://github.com/hiyouga/EasyR1/pull/11020">EasyR1 #11020</a>. Verifier and harness integrity: <a href="https://github.com/meta-pytorch/OpenEnv/pull/1477">OpenEnv #1477</a>, <a href="https://github.com/openai/human-eval/pull/72">human-eval #72</a>, <a href="https://github.com/anthropics/jacobian-lens/pull/21">jacobian-lens #21</a>.</p>
+</section>
+
+<footer>
+  <p>Full list with citations: <a href="https://scholar.google.com/citations?user=8U9bFPYAAAAJ&amp;hl=en">Google Scholar</a>. Patents (Indian Patent Office): Automated Drift Detection and Model Retraining in ML Pipelines; AI and Computer Vision-Based Animal Surveillance System.</p>
+</footer>
+
+</div>
+</body>
+</html>
