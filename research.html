@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Research | Saloni Garg</title>
-<meta name="description" content="Research by Saloni Garg: RL training correctness, verifier-based RL, evaluation methodology, and safety benchmarks for agentic workflows. Papers, working papers, benchmarks, and code.">
+<meta name="description" content="All research by Saloni Garg, by direction: RL training correctness and verifier integrity, evaluation methodology, post-training side effects, memory for agents and optimizers, agent security benchmarks, and world models. Papers, working papers, drafts, and studies.">
 <link rel="icon" href="https://github.com/saloni-garg.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -127,35 +127,103 @@ footer{margin-top:52px;border-top:3px double var(--ink);padding-top:14px;font-fa
 <div class="head">
   <h1>Research</h1>
   <p class="title">Whether the signals models train on, and are judged by, can be trusted.</p>
-  <p class="summary">My research sits in one place: RL training correctness, verifier and reward integrity, and evaluation methodology. I run post-training at Adobe Firefly (SFT, DPO, reward-model training, a production RL loop) and do this work independently and in open source, where the fixes and the measurements are public.</p>
+  <p class="summary">Most of my research sits under one question, worked from several sides: RL training signals, verifiers, benchmarks, and the memories agents and optimizers keep. I run post-training at Adobe Firefly (SFT, DPO, reward-model training, a production RL loop) and do this work independently and in open source, preregistered where a result could be argued with, with null results reported as bounds. Everything I have published, drafted, or studied is on this page, labelled as what it is: paper, working paper, draft, or study.</p>
 </div>
 
-<section id="papers">
-  <h2><span class="no">01</span>Papers and working papers</h2>
+<section>
+  <h2><span class="no">01</span>RL training correctness and verifier integrity</h2>
   <ul class="contrib">
     <li>
       <h3><a href="https://arxiv.org/abs/2611.07639">Measuring the Marginal Value of Verifier-Based RL Beyond Supervised Fine-Tuning</a></h3>
-      <p>With Amit Sagtani. arXiv:2611.07639. Accepted at the ICLR RL Workshop. Measures when verifier-based RL adds value beyond SFT and when it does not.</p>
+      <p>With Amit Sagtani. arXiv:2611.07639. Accepted at the ICLR RL Workshop. Measures when verifier-based RL adds value beyond SFT and when it does not, instead of assuming the verifier is free.</p>
     </li>
     <li>
       <h3><a href="phantom-advantages.pdf">Phantom Advantages: Float32 Group Statistics Violate the GRPO Estimator Contract</a></h3>
-      <p>Working paper. Float32 group statistics give uniform-reward groups a nonzero GRPO advantage instead of exactly zero. Found across 20+ RL codebases; fixes with regression tests landed in five frameworks (see code below).</p>
+      <p>Working paper. Float32 group statistics give uniform-reward groups a nonzero GRPO advantage instead of exactly zero, so models train toward outputs that earned nothing. Found across 20+ RL codebases; fixes with regression tests landed in five frameworks.</p>
     </li>
     <li>
-      <h3><a href="compression-tax.html">The Compression Tax</a></h3>
-      <p>With Amit Sagtani. An audit of how post-training quantization redistributes safety and fairness failures in open language models. <a href="compression-tax.pdf">Paper (PDF)</a>.</p>
+      <h3>Do Nothing, Get Rewarded</h3>
+      <p>A preregistered study, not yet a manuscript. A battery of degenerate policies (no-op, constant, and malformed outputs) run against public verifier implementations. Exact-match verifiers were clean; OpenEnv agent-world-model verifiers passed 1,683 of 10,000 no-op tasks before the fix and 0 of 10,000 on recheck with the identical harness.</p>
+    </li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="no">02</span>Evaluation methodology</h2>
+  <ul class="contrib">
+    <li>
+      <h3><a href="the-stack-is-part-of-the-benchmark.pdf">The Stack Is Part of the Benchmark: Serving-Induced Evaluation Instability in Vision-Language Models</a></h3>
+      <p>With Amit Sagtani and Sukhesh Garg. CCGrid 2027 submission. The serving configuration alone flips 127 of 4,250 evaluation verdicts (2.99%): a benchmark result depends on the stack it was measured on, not only on the model.</p>
     </li>
     <li>
-      <h3><a href="the-stack-is-part-of-the-benchmark.pdf">The Stack Is Part of the Benchmark</a></h3>
-      <p>Serving-induced evaluation instability in vision-language models: the serving configuration alone flips 127 of 4,250 evaluation verdicts, so a result depends on the stack it was measured on. Working paper (PDF).</p>
+      <h3><a href="claimwork.pdf">ClaimWork: A Reproducible Evaluation Platform for Procedural AI Systems</a></h3>
+      <p>Status paper. An evaluation platform built on a frozen 34-rule decision table, with quote-verified claims, so a procedural system's score can be rechecked exactly.</p>
     </li>
     <li>
-      <h3><a href="world-model-triathlon.pdf">World Model Triathlon</a></h3>
-      <p>Executed-outcome evaluation of latent world models, and a preregistered negative result for LeWM on Push-T. Working paper (PDF).</p>
+      <h3>Unsolvability Ceiling in Multi-LLM Routing: An Empirical Study of Evaluation Artifacts</h3>
+      <p>arXiv. Shows that part of what looks like a routing ceiling is an artifact of how the evaluation is built, not a limit of the routers.</p>
+    </li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="no">03</span>Post-training side effects</h2>
+  <ul class="contrib">
+    <li>
+      <h3><a href="compression-tax.html">The Compression Tax: An Audit of How Post-Training Quantization Redistributes Safety and Fairness Failures in Open Language Models</a></h3>
+      <p>With Amit Sagtani. ACM FAccT 2027 submission. Compression does not cost safety and fairness evenly: the failures move onto specific groups and refusal behaviors while the average score stays flat. Proposes a compression delta disclosure for model cards. <a href="compression-tax.pdf">Paper (PDF)</a>.</p>
+    </li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="no">04</span>Memory for agents and optimizers</h2>
+  <ul class="contrib">
+    <li>
+      <h3>Faithful but Not Useful: Failure Modes of Persistent Optimizer Memory</h3>
+      <p>Draft paper (v4), built on preregistered studies. A write gate can reject every corrupted entry in an optimizer's persistent memory and performance still falls, because rejection also removes useful actions recorded with errors. Correctness of stored memory and usefulness of stored memory are different objectives. Includes a repair-versus-reject study: repairing incorrect memories beats deleting them. Simulation plus a real LLM optimizer study.</p>
     </li>
     <li>
-      <h3><a href="claimwork.pdf">ClaimWork</a></h3>
-      <p>A reproducible evaluation platform for procedural AI systems, built on a frozen decision table. Status paper (PDF).</p>
+      <h3><a href="https://saloni-garg.github.io/mem-personalization">Write Less, Remember Better: Verified Write Gates for Long-Term Personalization Memory</a></h3>
+      <p>A preregistered study of verified memory writes for personalization. A verbatim-quote write gate cut false-preference adoption from 100% to 0% and raised downstream task score from 0.83 to 1.00 across 20 multi-session personas, with no loss in coverage. Rests on an audit of a live production memory store: 10,134 entries, 97.8% unsupported. Paper page linked.</p>
+    </li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="no">05</span>Agent security benchmarks and RL environments</h2>
+  <ul class="contrib">
+    <li>
+      <h3><a href="https://agentordeal.com/">AgentOrdeal</a></h3>
+      <p>Founder. The biggest safety benchmark for agentic workflows: a reproducible benchmark that runs a frozen, version-pinned attack battery against live MCP servers and runnable agents, with per-server denominators and a public conformance package.</p>
+    </li>
+    <li>
+      <h3>PatchOrdeal</h3>
+      <p>An RL environment and benchmark for defensive vulnerability remediation: 30 tasks across 18 CWE classes with a deterministic three-gate verifier (the visible exploit dies, functional tests stay green, a hidden variant exploit dies), frozen splits, and a hash-pinned manifest. No-op and degenerate baselines score 0 of 30.</p>
+    </li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="no">06</span>World models</h2>
+  <ul class="contrib">
+    <li>
+      <h3><a href="world-model-triathlon.pdf">World Model Triathlon: Executed-Outcome Evaluation of Latent World Models, and a Preregistered Negative Result for LeWM on Push-T</a></h3>
+      <p>Working paper. Evaluates latent world models by executed outcomes rather than latent-space scores, and reports the negative result as a bound, as preregistered.</p>
+    </li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="no">07</span>Earlier work</h2>
+  <ul class="contrib">
+    <li>
+      <h3>ECG-Lense: Benchmarking ML and DL Models on PTB-XL Dataset</h3>
+      <p>IEEE, 2024.</p>
+    </li>
+    <li>
+      <h3>Climate Change Analytics Using AI</h3>
+      <p>IEEE ETNCC, 2024.</p>
     </li>
     <li>
       <h3><a href="https://doi.org/10.1515/9783112226780">Retrieval-Augmented Generation (RAG) for Enhancing AI Applications</a></h3>
@@ -164,31 +232,13 @@ footer{margin-top:52px;border-top:3px double var(--ink);padding-top:14px;font-fa
   </ul>
 </section>
 
-<section id="benchmarks">
-  <h2><span class="no">02</span>Benchmarks and environments</h2>
-  <ul class="contrib">
-    <li>
-      <h3><a href="https://agentordeal.com/">AgentOrdeal</a></h3>
-      <p>Founder. The biggest safety benchmark for agentic workflows: a reproducible benchmark that runs a frozen, version-pinned attack battery against live MCP servers and runnable agents, with per-server denominators and a public conformance package.</p>
-    </li>
-    <li>
-      <h3>PatchOrdeal</h3>
-      <p>An RL environment and benchmark for defensive vulnerability remediation: 30 tasks across 18 CWE classes with a deterministic three-gate verifier (the visible exploit dies, functional tests stay green, a hidden variant exploit dies), frozen splits, and a hash-pinned manifest.</p>
-    </li>
-    <li>
-      <h3>Do Nothing, Get Rewarded</h3>
-      <p>A preregistered battery of degenerate policies (no-op, constant, and malformed outputs) run against public verifier implementations. OpenEnv agent-world-model verifiers passed 1,683 of 10,000 no-op tasks before the fix and 0 of 10,000 on recheck with the identical harness.</p>
-    </li>
-  </ul>
-</section>
-
-<section id="code">
-  <h2><span class="no">03</span>Code</h2>
+<section>
+  <h2><span class="no">08</span>Code</h2>
   <p>All of it is on <a href="https://github.com/saloni-garg">GitHub</a>. The GRPO estimator fix, merged with regression tests: <a href="https://github.com/verl-project/verl/pull/8349">verl #8349</a>, <a href="https://github.com/NovaSky-AI/SkyRL/pull/2531">SkyRL #2531</a>, <a href="https://github.com/OpenRLHF/OpenRLHF/pull/1383">OpenRLHF #1383</a>, <a href="https://github.com/THUDM/slime/pull/2494">slime #2494</a>, <a href="https://github.com/hiyouga/EasyR1/pull/11020">EasyR1 #11020</a>. Verifier and harness integrity: <a href="https://github.com/meta-pytorch/OpenEnv/pull/1477">OpenEnv #1477</a>, <a href="https://github.com/openai/human-eval/pull/72">human-eval #72</a>, <a href="https://github.com/anthropics/jacobian-lens/pull/21">jacobian-lens #21</a>.</p>
 </section>
 
 <footer>
-  <p>Full list with citations: <a href="https://scholar.google.com/citations?user=8U9bFPYAAAAJ&amp;hl=en">Google Scholar</a>. Patents (Indian Patent Office): Automated Drift Detection and Model Retraining in ML Pipelines; AI and Computer Vision-Based Animal Surveillance System.</p>
+  <p>Full list with citations: <a href="https://scholar.google.com/citations?user=8U9bFPYAAAAJ&amp;hl=en">Google Scholar</a>. Patents (Indian Patent Office): Automated Drift Detection and Model Retraining in ML Pipelines (2025); AI and Computer Vision-Based Animal Surveillance System (2024).</p>
 </footer>
 
 </div>
