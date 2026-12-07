@@ -46,6 +46,7 @@ Focus: RLHF and post-training (SFT, DPO, RLVR, GRPO, reward models, verifiers) /
 
 ## Selected Work
 
+- mcp-testbench (2026): MCP conformance and contract testing toolkit for Model Context Protocol servers: schema snapshots, breaking-change detection, recorded tool-call replay, a 22-rule lint, and a pytest plugin; also runs as an MCP server. Zero runtime dependencies. Published on PyPI (v0.4.0) and listed in the Official MCP Registry; Glama quality score A (4.2/5.0). MIT. https://github.com/mcp-testbench/mcp-testbench
 - Memline (2026): Trustworthy memory layer for AI applications: a grounding write gate that rejects memories the source does not support, temporal validity with full revision history, explainable retrieval, and Memory Health reporting. Ships a /v1 REST API, Python and TypeScript SDKs, an MCP server, and a migration and audit tool for existing memory stores. Apache 2.0. https://github.com/saloni-garg/memline
 - AgentLab (2026): A reproducible laboratory for studying the scaling behavior of LLM agent organizations. Config-driven experiments, calibration gates, deterministic replay, and sealed, auditable results. Version 1.0 released publicly. https://saloni-garg.github.io/agentlab.html
 - gpu-train-debug (2026): RL environment for diagnosing GPU training failures, in Prime Intellect Verifiers format. Published on the Prime Intellect Hub and as a dataset on Hugging Face. https://huggingface.co/datasets/sluuu/gpu-train-debug
